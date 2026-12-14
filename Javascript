@@ -1,0 +1,54 @@
+const USUARIO_CORRETO = "admin";
+const SENHA_CORRETA = "123456";
+
+// 1 . Autenticação do usuário
+const usuario = prompt("Usuário:");
+const senha = prompt("Senha:");
+
+if (usuario === USUARIO_CORRETO && senha === SENHA_CORRETA) {
+    console.log("Login realizado com sucesso!");
+
+let saldo = 0; // saldo inicial R$ 0,00
+let opcao = 0;
+
+// 2. Menu repetido até o usuário escolher 4 (sair)
+while (opcao !== 4) { 
+    opcao = parseInt(prompt("Escolha uma opção:\n" +
+                            "1 - Consultar saldo\n" +
+                            "2 - Depositar valor\n" +
+                            "3 - Sacar valor\n" +
+                            "4 - Sair\n\n" +
+                            "Escolha uma opção:"));
+
+    switch (opcao) {
+        case 1:
+            console.log(`Saldo atual: R$ ${saldo.toFixed(2)}`);
+            break;
+        case 2:
+            const valorDeposito = parseFloat(prompt("Digite o valor a ser depositado:"));
+            if (valorDeposito > 0) {
+                saldo += valorDeposito;
+                console.log(`Depósito realizado com sucesso! Saldo atual: R$ ${saldo.toFixed(2)}`);
+            } else {
+                console.log("Valor inválido para depósito.");
+            }
+            break;
+        case 3:
+            const valorSaque = parseFloat(prompt("Digite o valor a ser sacado:"));
+            if (valorSaque > 0 && valorSaque <= saldo) {
+                saldo -= valorSaque;
+                console.log(`Saque realizado com sucesso! Saldo atual: R$ ${saldo.toFixed(2)}`);
+            } else {
+                console.log("Saldo insuficiente ou valor inválido para saque.");
+            }
+            break;
+        case 4:
+            console.log("Obrigado por utilizar nosso sistema!");
+            break;
+        default:
+            console.log("Opção inválida. Por favor, escolha uma opção válida.");
+    }
+}
+}else {
+    console.log("Acesso negado.");
+}
